@@ -62,30 +62,77 @@ while (again.ToLower() == "a")
         Console.Write($"{myRandNumbs[i]}; ");
     }
 
-    int max = myRandNumbs[0];
-    int min = myRandNumbs[0];
-    int posMax = 0;
-    int posMin = 0; 
+    int max = myRandNumbs[0]; //inicializace maxima prvním prvkem pole
+    int min = myRandNumbs[0]; //inicializace minima prvním prvkem pole
+    int pocetMax = 0; //počítadlo výskytů maxima
+    int pocetMin = 0; //počítadlo výskytů minima
+    int[] poziceMax = new int[n]; //pole pro uložení pozic maxima
+    int[] poziceMin = new int[n]; //pole pro uložení pozic
 
-    for(int i = 1; i < n; i++)
+    for (int i = 0; i < n; i++)
+        {
+            if (myRandNumbs[i] > max)
+            {
+              max = myRandNumbs[i];
+              pocetMax = 0; //reset počítadla výskytů maxima
+              poziceMax[pocetMax] = i; //uložení pozice maxima
+              pocetMax++;
+            }
+            else if (myRandNumbs[i] == max)
+            {
+              poziceMax[pocetMax] = i; //uložení pozice maxima
+              pocetMax++;
+            }
+
+            if (myRandNumbs[i] < min)
+            {
+              min = myRandNumbs[i];
+              pocetMin = 0; //reset počítadla výskytů minima
+              poziceMin[pocetMin] = i; //uložení pozice minima
+              pocetMin++;
+            }
+            else if (myRandNumbs[i] == min)
+            {
+              poziceMin[pocetMin] = i; //uložení pozice minima
+              pocetMin++;
+            }
+        }
+Console.WriteLine();
+Console.WriteLine("===============================");
+
+// Výpis maximálních hodnot
+Console.WriteLine($"Maximální hodnota: {max}");
+Console.WriteLine($"Počet maximálních hodnot: {pocetMax}");
+Console.Write("Pozice všech maximálních hodnot: ");
+
+for (int i = 0; i < pocetMax; i++)
+{
+    Console.Write(poziceMax[i]);
+    if (i < pocetMax - 1)
     {
-        if(myRandNumbs[i] > max)
-        {
-            max = myRandNumbs[i];
-            posMax = i;
-        }
-        if(myRandNumbs[i] < min)
-        {
-            min = myRandNumbs[i];
-            posMin = i;
-        }
+        Console.Write("; ");
     }
+}
 
-    Console.WriteLine();
-    Console.WriteLine("===============================");
-    Console.WriteLine($"Maximální hodnota: {max}, pozice prvního maxima: {posMax}");
-    Console.WriteLine($"Minimální hodnota: {min}, pozice prvního minima: {posMin}");
-    Console.WriteLine("===============================");
+Console.WriteLine();
+Console.WriteLine();
+
+// Výpis minimálních hodnot
+Console.WriteLine($"Minimální hodnota: {min}");
+Console.WriteLine($"Počet minimálních hodnot: {pocetMin}");
+Console.Write("Pozice všech minimálních hodnot: ");
+
+for (int i = 0; i < pocetMin; i++)
+{
+    Console.Write(poziceMin[i]);
+    if (i < pocetMin - 1)
+    {
+        Console.Write("; ");
+    }
+}
+
+Console.WriteLine();
+Console.WriteLine("===============================");
 
     //vykreslování přesýpacích hodin
     if (max >= 3)
