@@ -1,0 +1,15 @@
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\obj\Debug\net10.0\program006a-10to2.GeneratedMSBuildEditorConfig.editorconfig
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\obj\Debug\net10.0\program006a-10to2.AssemblyInfoInputs.cache
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\obj\Debug\net10.0\program006a-10to2.AssemblyInfo.cs
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\obj\Debug\net10.0\program006a-10to2.csproj.CoreCompileInputs.cache
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\obj\Debug\net10.0\program006a-10to2.sourcelink.json
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\bin\Debug\net10.0\program006a-10to2.exe
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\bin\Debug\net10.0\program006a-10to2.deps.json
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\bin\Debug\net10.0\program006a-10to2.runtimeconfig.json
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\bin\Debug\net10.0\program006a-10to2.dll
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\bin\Debug\net10.0\program006a-10to2.pdb
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\obj\Debug\net10.0\program006a-10to2.dll
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\obj\Debug\net10.0\refint\program006a-10to2.dll
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\obj\Debug\net10.0\program006a-10to2.pdb
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\obj\Debug\net10.0\program006a-10to2.genruntimeconfig.cache
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\program006a-10to2\obj\Debug\net10.0\ref\program006a-10to2.dll
