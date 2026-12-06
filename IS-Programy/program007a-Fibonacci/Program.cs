@@ -87,25 +87,32 @@ else if (max < 0)
     {
         Console.WriteLine("Maximální hodnota je záporná, nelze vygenerovat posloupnost.");
     }
-    //generování Fibonacciho posloupnosti
 else
     {
-        int tempMax = max;
-        int[] posloupnost = new int[tempMax + 1]; //deklarace pole pro Fibonacciho posloupnost 
-        posloupnost[0] = 0;
+    int tempMax = max;
+    long[] posloupnost = new long[tempMax + 1]; //deklarace pole pro Fibonacciho posloupnost
+    posloupnost[0] = 0;
+
+    if (tempMax >= 1)
+    {
         posloupnost[1] = 1;
-        for (int i = 2; i < tempMax + 1; i++)
-        {
-            posloupnost[i] = posloupnost[i - 1] + posloupnost[i - 2];
-        }
     }
 
-Console.WriteLine();
-Console.WriteLine("Fibonacciho posloupnost:");
-for(int i = 0; i <= max; i++)
-{
-    Console.Write(posloupnost[i]);
-}
+    for (int i = 2; i < tempMax + 1; i++)
+    {
+        posloupnost[i] = posloupnost[i - 1] + posloupnost[i - 2];
+    }
+
+    //výstup Fibonacciho posloupnosti
+    Console.WriteLine();
+    Console.WriteLine("Fibonacciho posloupnost:");
+
+    for (int i = 0; i <= max; i++)
+    {
+        Console.Write($"{posloupnost[i]}; ");
+    }
+    }
+
  // Dotaz k uživateli na opakování
 Console.WriteLine();
 Console.WriteLine();
