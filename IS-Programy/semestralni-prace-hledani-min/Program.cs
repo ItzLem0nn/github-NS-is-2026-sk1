@@ -72,6 +72,10 @@ while (again.ToLower() == "a")
     //Tvorba herního pole
     int[,] pole = new int[size, size]; // Jelikož je tam čárka = dvourozměrné pole
     
+    //Pole pro evidenci odkrytých políček
+    bool[,] odkryto = new bool[size, size]; //Bool může obsahovat pouze hodnoty true a false, nové pole má automaticky všechno jako false
+
+
     //Genrátor náhodných čísel
     Random randomMine = new Random();
     
@@ -129,18 +133,27 @@ while (again.ToLower() == "a")
     {
         //Vnitřní cyklus - procházení sloupců
         for (int j = 0; j < size; j++)
-        {
-            //Kontrola obsahu políčka
-            if (pole[i, j] == -1)
-            {
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.Write("[X]"); // Zobrazení miny
-                Console.ResetColor(); 
-            }
-            else
-            {
-                Console.Write($"[{pole[i, j]}]"); // Zobrazení počtu min v okolí
-            }
+        {   
+            //Kontrola, jestli je políčko odkryté
+                if (odkryto[i, j] == true)
+                {
+                    if (pole[i, j] == -1)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.Write("[X]"); // Zobrazení miny
+                        Console.ResetColor(); 
+                    }
+                    else
+                    {
+                        Console.Write($"[{pole[i, j]}]"); // Zobrazení počtu min v okolí
+                    }
+                }
+                else
+                {
+                    //Zakryté políčko
+                    Console.Write("[■]");
+                }
+
         }
         Console.WriteLine(); // Přechod na další řádek po dokončení jednoho řádku políček
     }
