@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("semestralni-prace-hledani-min")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5ca4ae27454c0e68af07cfa21eb427ab9f9855c1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ab67da9c5f8150d10835d489ff16a3b9b654fbd8")]
 [assembly: System.Reflection.AssemblyProductAttribute("semestralni-prace-hledani-min")]
 [assembly: System.Reflection.AssemblyTitleAttribute("semestralni-prace-hledani-min")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

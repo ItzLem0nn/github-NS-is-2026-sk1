@@ -76,6 +76,9 @@ while (again.ToLower() == "a")
     //Pole pro evicenci políček čekajících na zpracování
     bool[,] keZpracovani = new bool[size, size];
 
+    //Pole pro evidenci vlaječek, kde mohou být miny
+    bool[,] vlajka = new bool[size, size];
+
 
     //Počáteční pozice kurzoru na poli
     int kurzorRadek = 0;
@@ -185,8 +188,17 @@ while (again.ToLower() == "a")
                     }
                     else
                     {
-                        //Zakryté políčko
-                        Console.Write("[■]");
+                        if (vlajka[i, j] == true)
+                        {
+                            Console.ForegroundColor = ConsoleColor.Yellow;
+                            Console.Write("[F]");
+                            Console.ResetColor();
+                        }
+                        else
+                        {
+                            //Zakryté políčko
+                            Console.Write("[■]");
+                        }
                     }
 
             }
@@ -223,13 +235,30 @@ while (again.ToLower() == "a")
                 kurzorSloupec--;
             }
         }
+        else if (klavesa.Key == ConsoleKey.F)
+        {
+            //vlaječku můžeme dát pouze na zakryté políčko
+            if (odkryto[kurzorRadek, kurzorSloupec] == false)
+            {
+                //Přepnutí stavu vlaječky
+                if (vlajka[kurzorRadek, kurzorSloupec] == false)
+                {
+                    vlajka[kurzorRadek, kurzorSloupec] = true;
+                }
+                else
+                {
+                    vlajka[kurzorRadek, kurzorSloupec] = false;
+                }
+            }
+        }
+
         else if (klavesa.Key == ConsoleKey.Escape)
         {
             hraBezi = false;
         }
         else if (klavesa.Key == ConsoleKey.Enter)
         {
-            if (odkryto[kurzorRadek, kurzorSloupec] == false)
+            if (odkryto[kurzorRadek, kurzorSloupec] == false && vlajka[kurzorRadek, kurzorSloupec] == false)
             {   
                 if(pole[kurzorRadek, kurzorSloupec] == -1)
                 {
