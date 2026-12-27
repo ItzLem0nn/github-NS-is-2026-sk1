@@ -56,6 +56,7 @@ while (again.ToLower() == "a")
         mines = 40;
     }
 
+    Console.Clear(); // Vymazání obrazovky před zobrazením nastavení hry
     //Výpis nastavení hry
     Console.WriteLine();
     Console.WriteLine("================================");
@@ -72,7 +73,7 @@ while (again.ToLower() == "a")
     int[,] pole = new int[size, size]; // Jelikož je tam čárka = dvourozměrné pole
     
     //Genrátor náhodných čísel
-    Random random = new Random();
+    Random randomMine = new Random();
     
     //Počet min
     int placedMines = 0;
@@ -98,7 +99,17 @@ while (again.ToLower() == "a")
         //Vnitřní cyklus - procházení sloupců
         for (int j = 0; j < size; j++)
         {
-            Console.Write("[ ]"); // Vytvoření prázdného políčka
+            //Kontrola obsahu políčka
+            if (pole[i, j] == -1)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.Write("[X]"); // Zobrazení miny
+                Console.ResetColor(); 
+            }
+            else
+            {
+                Console.Write("[ ]"); // Zobrazení prázdného políčka
+            }
         }
         Console.WriteLine(); // Přechod na další řádek po dokončení jednoho řádku políček
     }
