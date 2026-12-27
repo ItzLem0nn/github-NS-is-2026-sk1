@@ -257,62 +257,85 @@ while (again.ToLower() == "a")
             hraBezi = false;
         }
         else if (klavesa.Key == ConsoleKey.Enter)
+{
+    if (odkryto[kurzorRadek, kurzorSloupec] == false && vlajka[kurzorRadek, kurzorSloupec] == false)
+    {
+        // Kontrola, jestli hráč šlápl na minu
+        if (pole[kurzorRadek, kurzorSloupec] == -1)
         {
-            if (odkryto[kurzorRadek, kurzorSloupec] == false && vlajka[kurzorRadek, kurzorSloupec] == false)
-            {   
-                if(pole[kurzorRadek, kurzorSloupec] == -1)
+            // Odkrytí všech políček
+            for (int i = 0; i < size; i++)
+            {
+                for (int j = 0; j < size; j++)
                 {
-                    odkryto[kurzorRadek, kurzorSloupec] = true;
-
-                    Console.Clear();
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("BOHUŽEL! ŠLÁPL JSI NA MINU!");
-                    Console.ResetColor();
-
-                    hraBezi = false;
+                    odkryto[i, j] = true;
                 }
-                else {
-                // Pokud je políčko prázdné (má hodnotu 0), přidáme ho ke zpracování
-                if (pole[kurzorRadek, kurzorSloupec] == 0)
-                {
-                    keZpracovani[kurzorRadek, kurzorSloupec] = true;
-                }
+            }
 
-                //cyklus pro postupné zpracování políček
-                while (true)
-                {
-                    bool nasloSe = false;
+            Console.Clear();
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("BOHUŽEL! ŠLÁPL JSI NA MINU!");
+            Console.ResetColor();
+            Console.WriteLine();
 
-                    //procházení celého herního pole
-                    for (int i = 0; i < size; i++)
+            // Zobrazení celého herního pole
+            for (int i = 0; i < size; i++)
+            {
+                for (int j = 0; j < size; j++)
+                {
+                    if (pole[i, j] == -1)
                     {
-                        for (int j = 0; j < size; j++)
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.Write("[X]");
+                        Console.ResetColor();
+                    }
+                    else
+                    {
+                        Console.Write($"[{pole[i, j]}]");
+                    }
+                }
+                Console.WriteLine();
+            }
+
+            hraBezi = false;
+        }
+        else
+        {
+            // Pokud je políčko prázdné (má hodnotu 0), přidáme ho ke zpracování
+            if (pole[kurzorRadek, kurzorSloupec] == 0)
+            {
+                keZpracovani[kurzorRadek, kurzorSloupec] = true;
+            }
+
+            // Cyklus pro postupné zpracování políček
+            while (true)
+            {
+                bool nasloSe = false;
+
+                // Procházení celého herního pole
+                for (int i = 0; i < size; i++)
+                {
+                    for (int j = 0; j < size; j++)
+                    {
+                        if (keZpracovani[i, j] == true)
                         {
-                            if (keZpracovani[i, j] == true)
+                            nasloSe = true;
+                            keZpracovani[i, j] = false;
+
+                            // Procházení okolních políček
+                            for (int radek = i - 1; radek <= i + 1; radek++)
                             {
-                                nasloSe = true;
-
-                                //Políčko už bylo nalezeno, proto ho odebereme ze seznamu
-                                keZpracovani[i, j] = false;
-
-                                //Procházení okolních políček
-                                for (int radek = i - 1; radek <= i + 1; radek++)
+                                for (int sloupec = j - 1; sloupec <= j + 1; sloupec++)
                                 {
-                                    for (int sloupec = j - 1; sloupec <= j + 1; sloupec++)
+                                    if (radek >= 0 && radek < size && sloupec >= 0 && sloupec < size)
                                     {
-                                        //kontrola hranic herního pole
-                                        if (radek >= 0 && radek < size && sloupec >= 0 && sloupec < size)
+                                        if (odkryto[radek, sloupec] == false && pole[radek, sloupec] != -1)
                                         {
-                                            if (odkryto[radek, sloupec] == false && pole[radek, sloupec] != -1)
-                                            {
-                                                //odkrytí bezpečného políčka
-                                                odkryto[radek, sloupec] = true;
+                                            odkryto[radek, sloupec] = true;
 
-                                                //Pokud je sousední políčko také prázdné, přidáme ho ke zpracování
-                                                if (pole[radek, sloupec] == 0)
-                                                {
-                                                    keZpracovani[radek, sloupec] = true;
-                                                }
+                                            if (pole[radek, sloupec] == 0)
+                                            {
+                                                keZpracovani[radek, sloupec] = true;
                                             }
                                         }
                                     }
@@ -320,18 +343,45 @@ while (again.ToLower() == "a")
                             }
                         }
                     }
-
-                    //Pokud už není co zpracovat, cyklus skončí
-                    if (nasloSe == false)
-                    {
-                        break;
-                    }
                 }
-        
-                //odrytí vybraného políčka
-                odkryto[kurzorRadek, kurzorSloupec] = true;
+
+                if (nasloSe == false)
+                {
+                    break;
                 }
             }
+
+            // Odkrytí vybraného políčka
+            odkryto[kurzorRadek, kurzorSloupec] = true;
+        }
+    }
+}
+
+       //Kontrola výhry
+       int odkrytaBezpPolicka = 0;
+
+       //procházení celého herního pole
+       for (int i = 0; i < size; i++)
+        {
+            for (int j = 0; j < size; j++)
+            {
+                //Počítáme pouze odkrytá políčka, na kterých není mina
+                if (odkryto[i, j] == true && pole[i, j] != -1)
+                {
+                    odkrytaBezpPolicka++;
+                }
+            }
+        } 
+
+        //Kontrola, jestli hráč odkryl všechna bezpečná políčka
+        if(odkrytaBezpPolicka == size * size - mines && hraBezi == true)
+        {
+            Console.Clear();
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("GRATULUJI! VYHRÁL JSI!");
+            Console.ResetColor();
+
+            hraBezi = false;
         }
     }
 
