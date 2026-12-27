@@ -70,6 +70,29 @@ while (again.ToLower() == "a")
     
     //Tvorba herního pole
     int[,] pole = new int[size, size]; // Jelikož je tam čárka = dvourozměrné pole
+    
+    //Genrátor náhodných čísel
+    Random random = new Random();
+    
+    //Počet min
+    int placedMines = 0;
+
+    //Náhodné rozmisťování
+    while (placedMines < mines)
+    {
+        //Vylosování náhodného řádku a sloupce
+        int radek = randomMine.Next(0, size);
+        int sloupec = randomMine.Next(0, size);
+
+        //Kontrola, že na políčku ještě není mina
+        if (pole[radek, sloupec] == 0)
+        {
+            pole[radek, sloupec] = -1; // Umístění miny
+            placedMines++;
+        }
+    }
+
+
     for (int i = 0; i < size; i++)
     {
         //Vnitřní cyklus - procházení sloupců
