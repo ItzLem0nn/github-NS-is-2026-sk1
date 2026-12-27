@@ -1,4 +1,5 @@
-﻿using System.Transactions;
+﻿using System.Data.SqlTypes;
+using System.Transactions;
 
 string again = "a";
 
@@ -208,6 +209,25 @@ while (again.ToLower() == "a")
         else if (klavesa.Key == ConsoleKey.Escape)
         {
             hraBezi = false;
+        }
+        else if (klavesa.Key == ConsoleKey.Enter)
+        {
+            if (odkryto[kurzorRadek, kurzorSloupec] == false)
+            {
+                //odrytí vybraného políčka
+                odkryto[kurzorRadek, kurzorSloupec] = true;
+
+                //Kontrola, jestli hráč neodkryl minu
+                if (pole[kurzorRadek, kurzorSloupec] == -1)
+                {
+                    Console.Clear();
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("BOHUŽEL! ŠLÁPL JSI NA MINU!");
+                    Console.ResetColor();
+
+                    hraBezi = false;
+                }
+            }
         }
     }
 
