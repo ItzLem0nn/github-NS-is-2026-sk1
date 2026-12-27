@@ -93,7 +93,38 @@ while (again.ToLower() == "a")
         }
     }
 
+    //Výpočet počtu okolních min
+    for (int i = 0; i < size; i++)
+    {
+        for (int j = 0; j < size; j++)
+        {
+            if (pole[i, j] != -1)
+            {
+                int count = 0;
 
+                //Procházení okolí políčka
+                for (int radek = i - 1; radek <= i + 1; radek++)
+                {
+                    for (int sloupec = j - 1; sloupec <= j + 1; sloupec++)
+                    {
+                        //kontrola hranic herního pole
+                        if (radek >= 0 && radek < size && sloupec >= 0 && sloupec < size)
+                        {
+                            //Kontrola, jestli je v okolí mina
+                            if (pole[radek, sloupec] == -1)
+                            {
+                                count++;
+                            }
+                        }
+                    }
+                }
+                //Uložení počtu min do políčka
+                pole[i, j] = count;
+            }
+        }
+    }
+
+    //Vykreslení herního pole
     for (int i = 0; i < size; i++)
     {
         //Vnitřní cyklus - procházení sloupců
@@ -108,7 +139,7 @@ while (again.ToLower() == "a")
             }
             else
             {
-                Console.Write("[ ]"); // Zobrazení prázdného políčka
+                Console.Write($"[{pole[i, j]}]"); // Zobrazení počtu min v okolí
             }
         }
         Console.WriteLine(); // Přechod na další řádek po dokončení jednoho řádku políček
