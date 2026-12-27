@@ -1,4 +1,7 @@
-﻿string again = "a";
+﻿using System.Data.Common;
+using System.Transactions;
+
+string again = "a";
 
 // Řídící cyklus programu
 // ToLower() - převede vstup na malá písmena, aby bylo možné zadat "A" nebo "a"
@@ -84,6 +87,9 @@ while (again.ToLower() == "a")
     int kurzorRadek = 0;
     int kurzorSloupec = 0;
 
+    //Kontrola, jestli hráč provedl první odkrytí
+    bool prvniTah = true;
+
     //Počítadlo tahů hráče
     int pocetTahu = 0;
 
@@ -150,29 +156,34 @@ while (again.ToLower() == "a")
             //Vnitřní cyklus - procházení sloupců
             for (int j = 0; j < size; j++)
             {   
-                //Kontrola pozice kurzoru
                 if (i == kurzorRadek && j == kurzorSloupec)
                 {
-                    Console.BackgroundColor = ConsoleColor.DarkCyan;
-
-                    if (odkryto[i, j] == true)
+                Console.BackgroundColor = ConsoleColor.DarkCyan;
+                if (odkryto[i, j] == true)
+                {
+                    if(pole[i, j] == -1)
                     {
-                        if (pole[i, j] == -1)
-                        {
-                            Console.ForegroundColor = ConsoleColor.Red;
-                            Console.Write("[X]");
-                        }
-                        else
-                        {
-                            Console.Write($"[{pole[i, j]}]");
-                        }
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.Write("[X]");
+                    }
+                    else
+                    {
+                        Console.Write($"[{pole[i, j]}]");
+                    }
+                }
+                else
+                {
+                    if(vlajka[i, j] == true)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Yellow;
+                        Console.Write("[F]");
                     }
                     else
                     {
                         Console.Write("[ ]");
                     }
-                    Console.ResetColor();
                 }
+            }
 
                 //Kontrola, jestli je políčko odkryté
                 else if (odkryto[i, j] == true)
@@ -228,7 +239,7 @@ while (again.ToLower() == "a")
                             Console.Write("[■]");
                         }
                     }
-
+                Console.ResetColor();
             }
             Console.WriteLine(); // Přechod na další řádek po dokončení jednoho řádku políček
         }
@@ -309,7 +320,90 @@ while (again.ToLower() == "a")
         else if (klavesa.Key == ConsoleKey.Enter)
 {
     if (odkryto[kurzorRadek, kurzorSloupec] == false && vlajka[kurzorRadek, kurzorSloupec] == false)
+    {   
+       
+// Zajištění bezpečného prvního tahu
+if (prvniTah == true)
+{
+    int presunMin = 0;
+
+    // Procházení okolí vybraného políčka
+    for (int radek = kurzorRadek - 1; radek <= kurzorRadek + 1; radek++)
     {
+        for (int sloupec = kurzorSloupec - 1; sloupec <= kurzorSloupec + 1; sloupec++)
+        {
+            if (radek >= 0 && radek < size && sloupec >= 0 && sloupec < size)
+            {
+                if (pole[radek, sloupec] == -1)
+                {
+                    pole[radek, sloupec] = 0;
+                    presunMin++;
+                }
+            }
+        }
+    }
+
+    // Přesunutí odstraněných min na jiná místa
+    while (presunMin > 0)
+    {
+        int novyRadek = randomMine.Next(0, size);
+        int novySloupec = randomMine.Next(0, size);
+
+        if ((novyRadek < kurzorRadek - 1 || novyRadek > kurzorRadek + 1 ||
+             novySloupec < kurzorSloupec - 1 || novySloupec > kurzorSloupec + 1)
+             && pole[novyRadek, novySloupec] != -1)
+        {
+            pole[novyRadek, novySloupec] = -1;
+            presunMin--;
+        }
+    }
+
+    // Vynulování všech bezpečných políček
+    for (int i = 0; i < size; i++)
+    {
+        for (int j = 0; j < size; j++)
+        {
+            if (pole[i, j] != -1)
+            {
+                pole[i, j] = 0;
+            }
+        }
+    }
+
+    // Opětovný výpočet počtu okolních min
+    for (int i = 0; i < size; i++)
+    {
+        for (int j = 0; j < size; j++)
+        {
+            if (pole[i, j] != -1)
+            {
+                int count = 0;
+
+                for (int radek = i - 1; radek <= i + 1; radek++)
+                {
+                    for (int sloupec = j - 1; sloupec <= j + 1; sloupec++)
+                    {
+                        if (radek >= 0 && radek < size && sloupec >= 0 && sloupec < size)
+                        {
+                            if (pole[radek, sloupec] == -1)
+                            {
+                                count++;
+                            }
+                        }
+                    }
+                }
+
+                pole[i, j] = count;
+            }
+        }
+    }
+
+    // První tah byl dokončen
+    prvniTah = false;
+}
+
+            
+
         // Kontrola, jestli hráč šlápl na minu
         if (pole[kurzorRadek, kurzorSloupec] == -1)
         {
