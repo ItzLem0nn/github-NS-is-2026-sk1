@@ -1,1 +1,73 @@
-﻿Console.WriteLine("Hello, World!");
+﻿using System.Transactions;
+
+string again = "a";
+
+// Řídící cyklus programu
+// ToLower() - převede vstup na malá písmena, aby bylo možné zadat "A" nebo "a"
+// Jakýkoliv jiný vstup program ukončí
+while (again.ToLower() == "a")
+{  
+    Console.Clear();
+
+    //Úvodní obrazovka
+    Console.ForegroundColor = ConsoleColor.Yellow;
+    Console.WriteLine("**********************************************************");
+    Console.WriteLine("***********************HLEDÁNÍ MIN************************");
+    Console.WriteLine("*********************NICOL SCHÁNĚLOVÁ*********************");
+    Console.WriteLine("**********************************************************");
+    Console.ResetColor();
+
+    Console.WriteLine();
+    Console.WriteLine("Vítejte ve hře hledáni min!");
+    Console.WriteLine("===============================");
+    Console.WriteLine("1 - Snadná");
+    Console.WriteLine("2 - Střední");
+    Console.WriteLine("3 - Těžká");
+    Console.WriteLine();
+    Console.WriteLine("Zvolte obtížnost (1-3):");
+
+    int difficulty;
+
+    //Kontrola vstupu uživatele, zda není zadán neplatný vstup
+    while (!int.TryParse(Console.ReadLine(), out difficulty) || difficulty < 1 || difficulty > 3)
+    {   
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("Neplatný vstup. Zadejte číslo 1, 2 nebo 3.");
+        Console.ResetColor();
+    }
+
+    //Nastavení velikosti herního pole a počtu min
+    int size = 0;
+    int mines = 0;
+
+    if (difficulty == 1)
+    {
+        size = 9;
+        mines = 10;
+    }
+    else if (difficulty == 2)
+    {
+        size = 12;
+        mines = 25;
+    }
+    else if (difficulty == 3)
+    {
+        size = 16;
+        mines = 40;
+    }
+
+    //Výpis nastavení hry
+    Console.WriteLine();
+    Console.WriteLine("================================");
+    Console.WriteLine($"Velikost pole: {size}x{size}");
+    Console.WriteLine($"Počet min: {mines}");
+    Console.WriteLine("================================");
+    Console.WriteLine();
+    Console.WriteLine("Stiskněte libovolnou klávesu pro spuštění hry...");
+
+
+    // Dotaz k uživateli na opakování
+    Console.WriteLine();
+    Console.Write("Pro opakování programu stisněte klávesu A. Následně potvďte klávesou Enter:");
+    again = Console.ReadLine() ?? "";
+}

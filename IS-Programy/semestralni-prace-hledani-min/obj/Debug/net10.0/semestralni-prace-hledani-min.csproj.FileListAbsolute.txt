@@ -1,0 +1,15 @@
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\bin\Debug\net10.0\semestralni-prace-hledani-min.exe
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\bin\Debug\net10.0\semestralni-prace-hledani-min.deps.json
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\bin\Debug\net10.0\semestralni-prace-hledani-min.runtimeconfig.json
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\bin\Debug\net10.0\semestralni-prace-hledani-min.dll
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\bin\Debug\net10.0\semestralni-prace-hledani-min.pdb
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\obj\Debug\net10.0\semestralni-prace-hledani-min.GeneratedMSBuildEditorConfig.editorconfig
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\obj\Debug\net10.0\semestralni-prace-hledani-min.AssemblyInfoInputs.cache
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\obj\Debug\net10.0\semestralni-prace-hledani-min.AssemblyInfo.cs
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\obj\Debug\net10.0\semestralni-prace-hledani-min.csproj.CoreCompileInputs.cache
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\obj\Debug\net10.0\semestralni-prace-hledani-min.sourcelink.json
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\obj\Debug\net10.0\semestralni-prace-hledani-min.dll
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\obj\Debug\net10.0\refint\semestralni-prace-hledani-min.dll
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\obj\Debug\net10.0\semestralni-prace-hledani-min.pdb
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\obj\Debug\net10.0\semestralni-prace-hledani-min.genruntimeconfig.cache
+C:\aaa\github-NS-is-2026-sk1\IS-Programy\semestralni-prace-hledani-min\obj\Debug\net10.0\ref\semestralni-prace-hledani-min.dll
