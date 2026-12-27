@@ -148,7 +148,23 @@ while (again.ToLower() == "a")
                 if (i == kurzorRadek && j == kurzorSloupec)
                 {
                     Console.BackgroundColor = ConsoleColor.DarkCyan;
-                    Console.Write("[ ]");
+
+                    if (odkryto[i, j] == true)
+                    {
+                        if (pole[i, j] == -1)
+                        {
+                            Console.ForegroundColor = ConsoleColor.Red;
+                            Console.Write("[X]");
+                        }
+                        else
+                        {
+                            Console.Write($"[{pole[i, j]}]");
+                        }
+                    }
+                    else
+                    {
+                        Console.Write("[ ]");
+                    }
                     Console.ResetColor();
                 }
 
@@ -216,6 +232,25 @@ while (again.ToLower() == "a")
             {
                 //odrytí vybraného políčka
                 odkryto[kurzorRadek, kurzorSloupec] = true;
+
+                //Pokud je políčko prázdné, odkryjeme jeho okolí
+                if(pole[kurzorRadek, kurzorSloupec] == 0)
+                {
+                    for (int radek = kurzorRadek - 1; radek <= kurzorRadek + 1; radek++)
+                    {
+                        for (int sloupec = kurzorSloupec - 1; sloupec <= kurzorSloupec + 1; sloupec++)
+                        {
+                            //kontrola hranic herního pole
+                            if (radek >= 0 && radek < size && sloupec >= 0 && sloupec < size)
+                            {
+                                if (pole[radek, sloupec] != -1)
+                                {
+                                    odkryto[radek, sloupec] = true;
+                                }
+                            }
+                        }
+                    }
+                }
 
                 //Kontrola, jestli hráč neodkryl minu
                 if (pole[kurzorRadek, kurzorSloupec] == -1)
