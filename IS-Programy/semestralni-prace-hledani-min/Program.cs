@@ -75,6 +75,10 @@ while (again.ToLower() == "a")
     //Pole pro evidenci odkrytých políček
     bool[,] odkryto = new bool[size, size]; //Bool může obsahovat pouze hodnoty true a false, nové pole má automaticky všechno jako false
 
+    //Počáteční pozice kurzoru na poli
+    int kurzorRadek = 0;
+    int kurzorSloupec = 0;
+
 
     //Genrátor náhodných čísel
     Random randomMine = new Random();
@@ -128,35 +132,85 @@ while (again.ToLower() == "a")
         }
     }
 
-    //Vykreslení herního pole
-    for (int i = 0; i < size; i++)
-    {
-        //Vnitřní cyklus - procházení sloupců
-        for (int j = 0; j < size; j++)
-        {   
-            //Kontrola, jestli je políčko odkryté
-                if (odkryto[i, j] == true)
+
+    //Pohyb kurzoru šipkami
+    bool hraBezi = true;
+    while (hraBezi)
+    {   
+        Console.Clear();
+        for (int i = 0; i < size; i++)
+            {
+            //Vnitřní cyklus - procházení sloupců
+            for (int j = 0; j < size; j++)
+            {   
+                //Kontrola pozice kurzoru
+                if (i == kurzorRadek && j == kurzorSloupec)
                 {
-                    if (pole[i, j] == -1)
-                    {
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.Write("[X]"); // Zobrazení miny
-                        Console.ResetColor(); 
+                    Console.BackgroundColor = ConsoleColor.DarkCyan;
+                    Console.Write("[ ]");
+                    Console.ResetColor();
+                }
+
+                //Kontrola, jestli je políčko odkryté
+                else if (odkryto[i, j] == true)
+                    {  
+                        if (pole[i, j] == -1)
+                        {
+                            Console.ForegroundColor = ConsoleColor.Red;
+                            Console.Write("[X]"); // Zobrazení miny
+                            Console.ResetColor(); 
+                        }
+                        else
+                        {
+                            Console.Write($"[{pole[i, j]}]"); // Zobrazení počtu min v okolí
+                        }
                     }
                     else
                     {
-                        Console.Write($"[{pole[i, j]}]"); // Zobrazení počtu min v okolí
+                        //Zakryté políčko
+                        Console.Write("[■]");
                     }
-                }
-                else
-                {
-                    //Zakryté políčko
-                    Console.Write("[■]");
-                }
 
+            }
+            Console.WriteLine(); // Přechod na další řádek po dokončení jednoho řádku políček
         }
-        Console.WriteLine(); // Přechod na další řádek po dokončení jednoho řádku políček
+        
+        ConsoleKeyInfo klavesa = Console.ReadKey(true);
+
+        if (klavesa.Key == ConsoleKey.UpArrow)
+        {
+            if (kurzorRadek > 0)
+            {
+                kurzorRadek--;
+            }
+        }
+        else if (klavesa.Key == ConsoleKey.DownArrow)
+        {
+            if (kurzorRadek < size - 1)
+            {
+                kurzorRadek++;
+            }
+        }
+        else if (klavesa.Key == ConsoleKey.RightArrow)
+        {
+            if (kurzorSloupec < size - 1)
+            {
+                kurzorSloupec++;
+            }
+        }
+        else if (klavesa.Key == ConsoleKey.LeftArrow)
+        {
+            if (kurzorSloupec > 0)
+            {
+                kurzorSloupec--;
+            }
+        }
+        else if (klavesa.Key == ConsoleKey.Escape)
+        {
+            hraBezi = false;
+        }
     }
+
 
     // Dotaz k uživateli na opakování
     Console.WriteLine();
