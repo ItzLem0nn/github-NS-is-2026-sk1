@@ -65,8 +65,23 @@ while (again.ToLower() == "a")
     Console.WriteLine();
     Console.WriteLine("Stiskněte libovolnou klávesu pro spuštění hry...");
 
+    Console.ReadKey(); // Čekání na stisk klávesy
+    Console.Clear(); // Vymazání obrazovky, aby se zobrazilo pouze herní pole
+    
+    //Tvorba herního pole
+    int[,] pole = new int[size, size]; // Jelikož je tam čárka = dvourozměrné pole
+    for (int i = 0; i < size; i++)
+    {
+        //Vnitřní cyklus - procházení sloupců
+        for (int j = 0; j < size; j++)
+        {
+            Console.Write("[ ]"); // Vytvoření prázdného políčka
+        }
+        Console.WriteLine(); // Přechod na další řádek po dokončení jednoho řádku políček
+    }
 
     // Dotaz k uživateli na opakování
+    Console.WriteLine();
     Console.WriteLine();
     Console.Write("Pro opakování programu stisněte klávesu A. Následně potvďte klávesou Enter:");
     again = Console.ReadLine() ?? "";
