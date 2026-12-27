@@ -84,6 +84,8 @@ while (again.ToLower() == "a")
     int kurzorRadek = 0;
     int kurzorSloupec = 0;
 
+    //Počítadlo tahů hráče
+    int pocetTahu = 0;
 
     //Genrátor náhodných čísel
     Random randomMine = new Random();
@@ -183,7 +185,33 @@ while (again.ToLower() == "a")
                         }
                         else
                         {
-                            Console.Write($"[{pole[i, j]}]"); // Zobrazení počtu min v okolí
+                            //Barevné zobrazení čísel podle počtu min
+                            if(pole[i, j] == 1)
+                            {Console.ForegroundColor = ConsoleColor.Blue;}
+
+                            else if (pole[i, j] == 2)
+                            {Console.ForegroundColor = ConsoleColor.Green;}
+
+                            else if (pole[i, j] == 3)
+                            {Console.ForegroundColor = ConsoleColor.Red;}
+
+                            else if (pole[i, j] == 4)
+                            {Console.ForegroundColor = ConsoleColor.DarkBlue;}
+
+                            else if (pole[i, j] == 5)
+                            {Console.ForegroundColor = ConsoleColor.DarkRed;}
+
+                            else if (pole[i, j] == 6)
+                            {Console.ForegroundColor = ConsoleColor.Cyan;}
+
+                            else if (pole[i, j] == 7)
+                            {Console.ForegroundColor = ConsoleColor.Magenta;}
+
+                            else if (pole[i, j] == 8)
+                            {Console.ForegroundColor = ConsoleColor.Gray;}
+
+                            Console.Write($"[{pole[i, j]}]");
+                            Console.ResetColor();
                         }
                     }
                     else
@@ -205,7 +233,29 @@ while (again.ToLower() == "a")
             Console.WriteLine(); // Přechod na další řádek po dokončení jednoho řádku políček
         }
         
+        //nápověda k ovládání hry
+        Console.WriteLine();
+        Console.WriteLine("=========== OVLÁDÁNÍ ===========");
+        Console.WriteLine("Šipky - pohyb kurzoru");
+        Console.WriteLine("Enter - odkrytí políčka");
+        Console.WriteLine("F - umístění/odebrání vlaječky");
+        Console.WriteLine("Esc - ukončení hry");
+        Console.WriteLine("================================");
+        Console.WriteLine($"Počet tahů: {pocetTahu}");
+
         ConsoleKeyInfo klavesa = Console.ReadKey(true);
+
+        //Zvýšení počtu tahů po stisknutí klávesy
+        if (klavesa.Key == ConsoleKey.UpArrow || 
+            klavesa.Key == ConsoleKey.DownArrow ||
+            klavesa.Key == ConsoleKey.RightArrow ||
+            klavesa.Key == ConsoleKey.LeftArrow ||
+            klavesa.Key == ConsoleKey.F ||
+            klavesa.Key == ConsoleKey.Enter
+        )
+        {
+            pocetTahu++;
+        }
 
         if (klavesa.Key == ConsoleKey.UpArrow)
         {
