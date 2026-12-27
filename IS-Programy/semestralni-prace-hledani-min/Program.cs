@@ -1,7 +1,4 @@
-﻿using System.Data.SqlTypes;
-using System.Transactions;
-
-string again = "a";
+﻿string again = "a";
 
 // Řídící cyklus programu
 // ToLower() - převede vstup na malá písmena, aby bylo možné zadat "A" nebo "a"
@@ -74,7 +71,11 @@ while (again.ToLower() == "a")
     int[,] pole = new int[size, size]; // Jelikož je tam čárka = dvourozměrné pole
     
     //Pole pro evidenci odkrytých políček
-    bool[,] odkryto = new bool[size, size]; //Bool může obsahovat pouze hodnoty true a false, nové pole má automaticky všechno jako false
+    bool[,] odkryto = new bool[size, size]; //Bool může obsahovat pouze hodnoty true a false, nové pole má automaticky všechno jako false  
+    
+    //Pole pro evicenci políček čekajících na zpracování
+    bool[,] keZpracovani = new bool[size, size];
+
 
     //Počáteční pozice kurzoru na poli
     int kurzorRadek = 0;
@@ -229,38 +230,77 @@ while (again.ToLower() == "a")
         else if (klavesa.Key == ConsoleKey.Enter)
         {
             if (odkryto[kurzorRadek, kurzorSloupec] == false)
-            {
-                //odrytí vybraného políčka
-                odkryto[kurzorRadek, kurzorSloupec] = true;
-
-                //Pokud je políčko prázdné, odkryjeme jeho okolí
-                if(pole[kurzorRadek, kurzorSloupec] == 0)
+            {   
+                if(pole[kurzorRadek, kurzorSloupec] == -1)
                 {
-                    for (int radek = kurzorRadek - 1; radek <= kurzorRadek + 1; radek++)
-                    {
-                        for (int sloupec = kurzorSloupec - 1; sloupec <= kurzorSloupec + 1; sloupec++)
-                        {
-                            //kontrola hranic herního pole
-                            if (radek >= 0 && radek < size && sloupec >= 0 && sloupec < size)
-                            {
-                                if (pole[radek, sloupec] != -1)
-                                {
-                                    odkryto[radek, sloupec] = true;
-                                }
-                            }
-                        }
-                    }
-                }
+                    odkryto[kurzorRadek, kurzorSloupec] = true;
 
-                //Kontrola, jestli hráč neodkryl minu
-                if (pole[kurzorRadek, kurzorSloupec] == -1)
-                {
                     Console.Clear();
                     Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("BOHUŽEL! ŠLÁPL JSI NA MINU!");
                     Console.ResetColor();
 
                     hraBezi = false;
+                }
+                else {
+                // Pokud je políčko prázdné (má hodnotu 0), přidáme ho ke zpracování
+                if (pole[kurzorRadek, kurzorSloupec] == 0)
+                {
+                    keZpracovani[kurzorRadek, kurzorSloupec] = true;
+                }
+
+                //cyklus pro postupné zpracování políček
+                while (true)
+                {
+                    bool nasloSe = false;
+
+                    //procházení celého herního pole
+                    for (int i = 0; i < size; i++)
+                    {
+                        for (int j = 0; j < size; j++)
+                        {
+                            if (keZpracovani[i, j] == true)
+                            {
+                                nasloSe = true;
+
+                                //Políčko už bylo nalezeno, proto ho odebereme ze seznamu
+                                keZpracovani[i, j] = false;
+
+                                //Procházení okolních políček
+                                for (int radek = i - 1; radek <= i + 1; radek++)
+                                {
+                                    for (int sloupec = j - 1; sloupec <= j + 1; sloupec++)
+                                    {
+                                        //kontrola hranic herního pole
+                                        if (radek >= 0 && radek < size && sloupec >= 0 && sloupec < size)
+                                        {
+                                            if (odkryto[radek, sloupec] == false && pole[radek, sloupec] != -1)
+                                            {
+                                                //odkrytí bezpečného políčka
+                                                odkryto[radek, sloupec] = true;
+
+                                                //Pokud je sousední políčko také prázdné, přidáme ho ke zpracování
+                                                if (pole[radek, sloupec] == 0)
+                                                {
+                                                    keZpracovani[radek, sloupec] = true;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    //Pokud už není co zpracovat, cyklus skončí
+                    if (nasloSe == false)
+                    {
+                        break;
+                    }
+                }
+        
+                //odrytí vybraného políčka
+                odkryto[kurzorRadek, kurzorSloupec] = true;
                 }
             }
         }
