@@ -90,8 +90,7 @@ while (again.ToLower() == "a")
     //Kontrola, jestli hráč provedl první odkrytí
     bool prvniTah = true;
 
-    //Počítadlo tahů hráče
-    int pocetTahu = 0;
+
 
     //Genrátor náhodných čísel
     Random randomMine = new Random();
@@ -259,21 +258,8 @@ while (again.ToLower() == "a")
         Console.WriteLine("F - umístění/odebrání vlaječky");
         Console.WriteLine("Esc - ukončení hry");
         Console.WriteLine("================================");
-        Console.WriteLine($"Počet tahů: {pocetTahu}");
 
         ConsoleKeyInfo klavesa = Console.ReadKey(true); //Program tady vyčkává na to, co uživatel zmáčkne za klávesu
-
-        //Zvýšení počtu tahů po stisknutí klávesy
-        if (klavesa.Key == ConsoleKey.UpArrow || 
-            klavesa.Key == ConsoleKey.DownArrow ||
-            klavesa.Key == ConsoleKey.RightArrow ||
-            klavesa.Key == ConsoleKey.LeftArrow ||
-            klavesa.Key == ConsoleKey.F ||
-            klavesa.Key == ConsoleKey.Enter
-        )
-        {
-            pocetTahu++;
-        }
 
         //Nastavení toho, co jednotlivé klávesy dělají
         if (klavesa.Key == ConsoleKey.UpArrow)
