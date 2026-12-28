@@ -13,8 +13,8 @@ while (again.ToLower() == "a")
     //Úvodní obrazovka
     Console.ForegroundColor = ConsoleColor.Yellow;
     Console.WriteLine("**********************************************************");
-    Console.WriteLine("***********************HLEDÁNÍ MIN************************");
-    Console.WriteLine("*********************NICOL SCHÁNĚLOVÁ*********************");
+    Console.WriteLine("*********************** HLEDÁNÍ MIN ************************");
+    Console.WriteLine("********************* NICOL SCHÁNĚLOVÁ *********************");
     Console.WriteLine("**********************************************************");
     Console.ResetColor();
 
